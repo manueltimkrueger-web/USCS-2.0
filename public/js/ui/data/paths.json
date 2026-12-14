@@ -1,0 +1,13 @@
+{
+  "default": [
+    "S:/Video/Downloads",
+    "D:/temp"
+  ],
+  "downloads": [
+    "S:",
+    "D:\\Downloads",
+    "S:/Video",
+    "D:\\Downloads\\Testvideos",
+    "S:/Video/Downloads"
+  ]
+}

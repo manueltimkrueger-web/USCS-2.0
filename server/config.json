@@ -1,0 +1,27 @@
+{
+  "server": {
+    "port": 8081,
+    "host": "localhost"
+  },
+  "paths": {
+    "data": "./data",
+    "public": "./public",
+    "downloads": "./downloads"
+  },
+  "features": {
+    "enableDownloads": false,
+    "maxFileSize": "2GB",
+    "allowedFormats": [
+      "mp4",
+      "m3u8",
+      "webm",
+      "mkv"
+    ]
+  },
+  "security": {
+    "cors": true,
+    "allowedOrigins": [
+      "*"
+    ]
+  }
+}

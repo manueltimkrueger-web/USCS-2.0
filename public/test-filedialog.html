@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>USC FileDialog Test</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <!-- Styles (Module CSS Pfad aus Canvas) -->
+  <link rel="stylesheet" href="/js/ui/css/dialog.css">
+
+<style>
+    body{font-family:Inter,Arial,Helvetica,sans-serif;padding:20px;background:#f7f8fa}
+
+    .card{background:#cfc;padding:16px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.06); margin:12px 0; width: 95% !important;}
+    
+    h1{margin:0 0 8px 0;font-size:20px}
+    
+    .btn{display:inline-block;padding:8px 12px;margin:6px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}
+    
+    .btn-primary{background:#1976d2;color:#fff;border-color:#1666bf}
+    
+    pre{background:#0f1720;color:#cbd5e1;padding:10px;border-radius:6px;max-height:1080px;overflow:auto; height: 800px;}
+
+</style>
+
+</head>
+<body>
+
+  <div class="card">
+    <h1>USC FileDialog — Quick Test</h1>
+    <p>Diese Seite lädt die FileDialog-Module (jQuery-basiert). Nutze die Buttons, um den Dialog zu öffnen und PathStorage zu testen.</p>
+
+    <div style="margin:12px 0">
+      <button id="openDialog" class="btn btn-primary">Dialog öffnen (Speicherort wählen)</button>
+      <button id="showPaths" class="btn">Gespeicherte Pfade anzeigen</button>
+      <button id="addPath" class="btn">Beispiel-Pfad hinzufügen</button>
+      <button id="clearPaths" class="btn">Alle Pfade löschen</button>
+      <button id="testConsole" class="btn">USC in Konsole prüfen</button>
+    </div>
+
+    <h3>Protokoll / Output</h3>
+    <pre id="log">Lade Module…</pre>
+  </div>
+
+  <!-- jQuery (CDN fallback) -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Module-Skripte: Pfade müssen so existieren wie im Modul-Doc -->
+  <script src="/js/ui/Dialog.js"></script>
+  <script src="/js/ui/storage/PathStorage.js"></script>
+  <script src="/js/ui/FileDialog.js"></script>
+  <script src="/js/ui/DialogManager.js"></script>
+  <script src="/js/ui/controllers/FileDialogController.js"></script>
+
+  <script>
+    (function(){
+      const $log = document.getElementById('log');
+      function logln(msg){ $log.textContent = msg + '\\n' + $log.textContent; }
+
+      // Wait for USC global to exist
+      function ready(cb) {
+        const interval = setInterval(() => {
+          if (window.USC && window.USC.FileDialogController && window.USC.PathStorage) {
+            clearInterval(interval);
+            cb();
+          }
+        }, 50);
+        // timeout fallback
+        setTimeout(()=>{ clearInterval(interval); cb(); }, 3000);
+      }
+
+      ready(() => {
+        if (!window.USC) {
+          logln('USC namespace fehlt — prüfe Pfade zu den Modulen.');
+          return;
+        }
+        logln('USC geladen. Module bereit.');
+        // show loaded resolvers (if any)
+        try {
+          const ps = USC.PathStorage.getAll ? USC.PathStorage.getAll() : { default: USC.PathStorage.get('default') };
+          logln('PathStorage initial: ' + JSON.stringify(ps, null, 2));
+        } catch (e) {
+          logln('PathStorage Fehler: ' + e.message);
+        }
+
+        // Bind buttons
+        document.getElementById('openDialog').addEventListener('click', ()=>{
+          USC.FileDialogController.open({
+            type: 'downloads',
+            suggestedName: 'example-video.mp4',
+            title: 'Speicherort wählen (Test)',
+            onSelect: (path, filename) => {
+              logln('Dialog Auswahl → Pfad: ' + path + ' | Datei: ' + filename);
+            }
+          });
+        });
+
+        document.getElementById('showPaths').addEventListener('click', ()=>{
+          try {
+            const arr = USC.PathStorage.get('downloads') || [];
+            logln('Gespeicherte Pfade (downloads):\\n' + JSON.stringify(arr, null, 2));
+          } catch (e) {
+            logln('Fehler beim Lesen von PathStorage: ' + e.message);
+          }
+        });
+
+        document.getElementById('addPath').addEventListener('click', ()=>{
+          const p = prompt('Pfad eingeben (Beispiel):', 'S:/Video/Downloads');
+          if (p) {
+            USC.PathStorage.push('downloads', p);
+            logln('Pfad hinzugefügt: ' + p);
+          }
+        });
+
+        document.getElementById('clearPaths').addEventListener('click', ()=>{
+          // remove by reading list and deleting entries
+          const list = USC.PathStorage.get('downloads') || [];
+          list.forEach(p => USC.PathStorage.remove && USC.PathStorage.remove('downloads', p));
+          // fallback: directly clear localStorage key
+          try {
+            const store = localStorage.getItem('usc_save_paths_v1');
+            if (store) {
+              const obj = JSON.parse(store);
+              obj['downloads'] = [];
+              localStorage.setItem('usc_save_paths_v1', JSON.stringify(obj));
+            }
+          } catch(e){}
+          logln('Alle Downloads-Pfade gelöscht (local).');
+        });
+
+        document.getElementById('testConsole').addEventListener('click', ()=>{
+          console.log('USC global:', window.USC);
+          alert('Schau in der Konsole (F12) nach USC namespace.');
+          logln('USC in Konsole geloggt.');
+        });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>

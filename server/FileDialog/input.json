@@ -1,0 +1,11 @@
+{
+  "suggestedName": "testvideo.mp4",
+  "type": "downloads",
+  "lastPaths": ["D:/Video/Downloads", "S:/Video/Old"],
+  "allowedRoots": ["D:/Video", "S:/Video"],
+  "locale": "de",
+  "options": {
+    "allowNewPath": true,
+    "showCreateFolder": true
+  }
+}

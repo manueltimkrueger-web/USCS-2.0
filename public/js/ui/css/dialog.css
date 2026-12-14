@@ -1,0 +1,17 @@
+/* Basic styles for USC dialogs */
+.usc-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:3000}
+.usc-modal{background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow:hidden;font-family:Arial,Helvetica,sans-serif}
+.usc-modal-header{background:#222;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.usc-modal-title{font-weight:700}
+.usc-modal-close{background:none;border:none;color:#fff;font-size:16px;cursor:pointer}
+.usc-modal-body{padding:14px}
+.usc-modal-footer{padding:10px 14px;display:flex;justify-content:flex-end;gap:8px}
+.usc-btn{padding:6px 10px;border-radius:6px;border:1px solid #ccc;background:#f5f5f5;cursor:pointer}
+.usc-primary{background:#1976d2;color:#fff;border-color:#1666bf}
+.usc-row{margin-bottom:10px}
+.usc-input{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px}
+.usc-last-paths{display:flex;flex-direction:column;gap:6px;max-height:120px;overflow:auto}
+.usc-path-item{padding:6px;border-radius:6px;background:#fafafa;border:1px solid #eee;cursor:pointer}
+.usc-path-item:hover{background:#eef}
+.usc-empty{opacity:0.6}
+.usc-note{font-size:12px;color:#666}

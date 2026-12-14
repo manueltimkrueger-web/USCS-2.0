@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>USC - Universal Stream Catcher</title>
+    <link rel="icon" type="image/png" href="/images/USC_800x800_black.png">
+    <link rel="stylesheet" href="css/uscs.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <img src="/images/USC_800x800_white.png" alt="USC Logo" style="height: 40px; vertical-align: middle; margin-bottom: 20px;">
+        <h1 style="display: inline-block; margin-left: 10px;">Universal Stream Catcher</h1>
+        
+        <!-- Batch Actions Container -->
+        <div id="batchActions" style="display: none; margin: 10px 0; padding: 10px; background: #2a2a2a; border-radius: 5px;">
+            <strong>Batch-Aktionen:</strong>
+            <div id="batchActionsContainer" style="display: inline-block; margin-left: 10px;"></div>
+            <button id="clearSelection" style="margin-left: 10px;">Auswahl aufheben</button>
+        </div>
+    </header>
+
+    <div id="status" class="status">Verbinde mit Server...</div>
+    <div id="stats"></div>
+
+    <table id="urlTable">
+        <thead>
+            <tr>
+                <!-- Checkbox für Multi-Select <input type="checkbox" id="selectAllCheckbox" title="Alle auswählen">-->
+                <th width="30">Auswahl</th>
+                
+                <!-- Status -->
+                <th width="100">Status</th>
+                
+                <!-- Zeit -->
+                <th width="120">Zeit</th>
+                
+                <!-- Titel/Dateiname -->
+                <th width="200">Titel / Dateiname</th>
+                
+                <!-- Quelle -->
+                <th width="150">Quelle (URL)</th>
+                
+                <!-- Ordner -->
+                <th width="150">Ordner</th>
+                
+                <!-- Fortschritt -->
+                <th width="120">Fortschritt</th>
+                
+                <!-- Größe -->
+                <th width="100">Größe</th>
+                
+                <!-- Geschwindigkeit -->
+                <th width="80">Speed</th>
+                
+                <!-- ETA -->
+                <th width="80">ETA</th>
+                
+                <!-- Auflösung -->
+                <th width="80">Auflösung</th>
+                
+                <!-- Dauer -->
+                <th width="80">Dauer</th>
+                
+                <!-- Bitrate -->
+                <th width="80">Bitrate</th>
+                
+                <!-- Container -->
+                <th width="80">Container</th>
+                
+                <!-- Segemente -->
+                <th width="80">Segemente</th>
+
+                <!-- Fortsetzen möglich -->
+                <th width="100">Resume</th>
+                
+                <!-- Aktionen -->
+                <th width="200">Aktionen</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Module laden -->
+    <script src="js/utils/Formatter.js"></script>
+    <script src="js/utils/Parser.js"></script>
+    <script src="js/ActionHelper.js"></script>
+    <script src="js/StatusActionMatrix.js"></script>
+    <script src="js/utils/ActionRenderer.js"></script>
+    
+    <script src="js/modules/NotificationManager.js"></script>
+    <script src="js/modules/StatsManager.js"></script>
+    <script src="js/modules/TableManager.js"></script>
+    <script src="js/modules/WebSocketManager.js"></script>
+    <script src="js/modules/DownloadManager.js"></script>
+    <script src="js/modules/FileDialogManager.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

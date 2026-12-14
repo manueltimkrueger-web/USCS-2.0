@@ -1,0 +1,465 @@
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #111;
+  color: #eee;
+  padding: 20px;
+  margin: 0;
+}
+
+h1 {
+  color: #6cf;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.status {
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.status.connected {
+  background: #1a3c1a;
+  color: #4caf50;
+  border: 1px solid #4caf50;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  background: #222;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  border: 1px solid #444;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th {
+  background: #333;
+  color: #6cf;
+  font-weight: bold;
+}
+
+tr:nth-child(even) {
+  background: #2a2a2a;
+}
+
+tr.new-url {
+  background: #1a2a1a !important;
+  animation: highlight 2s ease-in-out;
+}
+
+@keyframes highlight {
+  0% { background: #2a4a2a; }
+  100% { background: #1a2a1a; }
+}
+
+.url, .page {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin: 2px;
+  font-size: 12px;
+}
+
+.btn-download {
+  background: #28a745;
+  color: white;
+}
+
+.btn-download:hover {
+  background: #218838;
+}
+
+.btn-copy {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-copy:hover {
+  background: #138496;
+}
+
+.btn-copy:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #333;
+  color: white;
+  padding: 15px;
+  border-radius: 5px;
+  border-left: 4px solid #6cf;
+  z-index: 1000;
+}
+
+/* Download Progress Styles */
+.download-progress {
+    min-width: 200px;
+}
+
+.progress-container {
+    margin-bottom: 5px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+.progress-text {
+    font-size: 11px;
+    text-align: center;
+    color: #6cf;
+    margin-bottom: 2px;
+}
+
+.progress-stats {
+    font-size: 10px;
+    color: #999;
+    text-align: center;
+}
+
+.download-controls {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.download-controls button {
+    background: #444;
+    border: 1px solid #666;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.download-controls button:hover {
+    background: #555;
+}
+
+.download-controls .btn-pause { background: #ff9800; }
+.download-controls .btn-resume { background: #4CAF50; }
+.download-controls .btn-cancel { background: #f44336; }
+
+/* Status badges */
+/*
+.status-queued { color: #ff9800; }
+.status-downloading { color: #4CAF50; }
+.status-paused { color: #ff9800; }
+.status-completed { color: #4CAF50; }
+.status-error { color: #f44336; }
+*/
+
+/* Action Button Styles */
+.action-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-width: 200px;
+}
+
+.btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border: 1px solid #555;
+    background: #333;
+    color: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover:not(:disabled) {
+    background: #444;
+    border-color: #666;
+}
+
+.btn-action:disabled {
+    background: #222;
+    color: #777;
+    cursor: not-allowed;
+    border-color: #333;
+}
+
+.btn-primary {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-content {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.btn-icon {
+    font-size: 12px;
+}
+
+.btn-label {
+    font-size: 10px;
+}
+
+.btn-spinner {
+    position: relative;
+    color: transparent;
+}
+
+.btn-spinner::after {
+    content: "⏳";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+}
+
+/* Status Badges - Vorbereitung für nächste Phase */
+.status-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-queued { background: #6c757d; color: white; }
+.status-downloading { background: #28a745; color: white; }
+.status-paused { background: #ffc107; color: black; }
+.status-completed { background: #17a2b8; color: white; }
+.status-error { background: #dc3545; color: white; }
+
+
+/* Neue Tabellen-Styles */
+#urlTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#urlTable th {
+    background: #333;
+    color: #6cf;
+    padding: 8px 4px;
+    text-align: left;
+    border: 1px solid #444;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+#urlTable td {
+    padding: 6px 4px;
+    border: 1px solid #444;
+    vertical-align: middle;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Checkbox Spalte */
+#urlTable th:first-child,
+#urlTable td:first-child {
+    width: 30px;
+    text-align: center;
+}
+
+#selectAllCheckbox {
+    margin: 0;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    min-width: 80px;
+}
+
+.status-queued { background: #6c757d; color: white; }
+.status-preparing { background: #6610f2; color: white; }
+.status-downloading { background: #28a745; color: white; }
+.status-paused { background: #ffc107; color: black; }
+.status-completed { background: #17a2b8; color: white; }
+.status-completed_partial { background: #6f42c1; color: white; }
+.status-failed { background: #dc3545; color: white; }
+.status-broken { background: #dc3545; color: white; }
+.status-cancelling { background: #6c757d; color: white; }
+.status-cancelled { background: #6c757d; color: white; }
+.status-waiting_for_url { background: #e83e8c; color: white; }
+.status-verifying { background: #20c997; color: white; }
+.status-retrying { background: #fd7e14; color: white; }
+
+/* Progress Bar in Fortschritt-Spalte */
+.progress-cell {
+    min-width: 120px;
+}
+
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    background: #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    transition: width 0.3s ease;
+    border-radius: 8px;
+}
+
+.progress-text {
+    font-size: 10px;
+    text-align: center;
+    color: #6cf;
+}
+
+.progress-stats {
+    font-size: 9px;
+    color: #999;
+    text-align: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Batch Actions */
+#batchActions {
+    border: 2px solid #6cf;
+    transition: all 0.3s ease;
+}
+
+.batch-action-btn {
+    margin: 0 5px;
+    padding: 5px 10px;
+    background: #444;
+    color: white;
+    border: 1px solid #666;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.batch-action-btn:hover:not(:disabled) {
+    background: #555;
+}
+
+.batch-action-btn:disabled {
+    background: #333;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    #urlTable {
+        font-size: 11px;
+    }
+    
+    #urlTable th,
+    #urlTable td {
+        padding: 4px 2px;
+    }
+    
+    /* Verstecke weniger wichtige Spalten auf kleinen Bildschirmen */
+    #urlTable th:nth-child(10), /* ETA */
+    #urlTable th:nth-child(12), /* Dauer */
+    #urlTable th:nth-child(13), /* Bitrate */
+    #urlTable th:nth-child(15), /* Resume */
+    #urlTable td:nth-child(10),
+    #urlTable td:nth-child(12),
+    #urlTable td:nth-child(13),
+    #urlTable td:nth-child(15) {
+        display: none;
+    }
+}
+
+/* Tooltips */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    z-index: 1000;
+    border: 1px solid #666;
+}
+
+/* Selectable rows */
+.tr-selected {
+    background: rgba(108, 207, 255, 0.1) !important;
+    border-left: 3px solid #6cf !important;
+}
+
+.tr-selected td {
+    border-color: rgba(108, 207, 255, 0.3) !important;
+}

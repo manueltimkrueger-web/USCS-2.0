@@ -1,0 +1,14 @@
+D:\dev\64\workspace\uscs\server\FileDialog\bin\Debug\net7.0-windows\FileDialog.exe
+D:\dev\64\workspace\uscs\server\FileDialog\bin\Debug\net7.0-windows\FileDialog.deps.json
+D:\dev\64\workspace\uscs\server\FileDialog\bin\Debug\net7.0-windows\FileDialog.runtimeconfig.json
+D:\dev\64\workspace\uscs\server\FileDialog\bin\Debug\net7.0-windows\FileDialog.dll
+D:\dev\64\workspace\uscs\server\FileDialog\bin\Debug\net7.0-windows\FileDialog.pdb
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.GeneratedMSBuildEditorConfig.editorconfig
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.AssemblyInfoInputs.cache
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.AssemblyInfo.cs
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.csproj.CoreCompileInputs.cache
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.dll
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\refint\FileDialog.dll
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.pdb
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\FileDialog.genruntimeconfig.cache
+D:\dev\64\workspace\uscs\server\FileDialog\obj\Debug\net7.0-windows\ref\FileDialog.dll
