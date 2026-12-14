@@ -25,6 +25,7 @@
 16. Fixtures für das Frontend
 17. Offene Punkte und Restrisiken
 18. Änderungsverlauf
+19. Testpflicht vor der Freigabe
 
 ---
 
@@ -120,6 +121,8 @@ Regeln:
 - `ytDlpPath`, `ffmpegPath` und `ffprobePath` können Namen aus dem PATH oder absolute Pfade sein. Beim Start wird der absolute Pfad ermittelt und für die Prozessprüfung (4.6) gespeichert.
 - `analysisTimeoutSec` und `ffprobeTimeoutSec` begrenzen die Laufzeit der Prozesse (Abschnitt 6).
 
+**Migration vom bisherigen Stand:** Der bisherige Node-Prototyp liest `server/config.json`. Der neue Server liest nur `server/config/config.json`. Es gibt keinen automatischen Import, weil die alte Datei Zugangsdaten enthalten kann. Die Werte werden von Hand übernommen, danach wird die alte Datei gelöscht oder außerhalb des Repositorys abgelegt. Findet der neue Server nur die alte Datei, bricht er beim Start mit einem Hinweis auf diesen Abschnitt ab. Fehlende Schlüssel werden mit Standardwerten ergänzt. Unbekannte Schlüssel erzeugen eine Warnung im Log.
+
 ## 4. Sicherheit
 
 ### 4.1 Netzwerk
@@ -152,6 +155,7 @@ Gilt für Aufträge aus dem Userscript und aus dem Web gleichermaßen.
 
 - Der Zielordner ist absolut und normalisiert und liegt innerhalb eines Eintrags aus `allowedRoots`. Groß- und Kleinschreibung spielen keine Rolle. Die Grenze liegt am Pfadtrenner.
 - Der nächste existierende Vorfahr wird mit `fs.realpath.native` aufgelöst und gegen die aufgelösten Wurzeln geprüft. Jede Ebene zwischen Vorfahr und Ziel wird mit `lstat` geprüft. Ist eine Ebene ein Symlink (`isSymbolicLink()`), wird der Pfad abgelehnt. Ob Junctions auf diese Weise erkannt werden, ist zu testen (Abschnitt 17).
+- UNC-Pfade (`\\server\freigabe`) sind nur erlaubt, wenn sie ausdrücklich in `allowedRoots` stehen.
 - Nach dem Anlegen des Ordners wird die Prüfung wiederholt.
 - Eingaben aus dem Dialog und aus dem Web laufen durch dieselbe Prüfung.
 - Verstoß: `path_not_allowed` (403).
@@ -166,12 +170,42 @@ Gilt für Aufträge aus dem Userscript und aus dem Web gleichermaßen.
 
 ### 4.6 Prozesse
 
-- yt-dlp, ffprobe, ffmpeg und `explorer.exe` starten ausschließlich mit `spawn` und einer Argumentliste. Nie über eine Shell.
-- Environment: `PYTHONUTF8=1` und `PYTHONIOENCODING=utf-8`.
-- Jeder Prozess wird mit PID, Startzeit (`pidStartedAt`), ausführbarer Datei (`processExe`) und Kommandozeile (`processCommandLine`) intern am Job vermerkt. Diese Felder werden nicht ausgeliefert.
-- Vor dem Beenden eines nach einem Neustart wiedergefundenen Prozesses prüft der Server drei Dinge. Die ausführbare Datei ist der aufgelöste yt-dlp-Pfad. Die Startzeit liegt nach `pidStartedAt`. Die Kommandozeile enthält den Ausgabepfad des Jobs. Nur wenn alle drei zutreffen, wird `taskkill /T /F /PID <pid>` ausgeführt. Sonst bleibt der Prozess unberührt, und die Notice `pid_skipped` erscheint.
-- Die Prozessinformationen ermittelt der Server unter Windows über `Get-CimInstance Win32_Process -Filter "ProcessId=<pid>"` (Felder ExecutablePath, CommandLine, CreationDate).
-- Beim Abbruch eines laufenden Jobs wird der Prozessbaum mit `taskkill /T /F /PID` beendet.
+Der Server beendet nur Prozesse, die er selbst gestartet hat. Das gilt auch nach einem Neustart, und nur dann, wenn ihre Identität eindeutig geprüft ist.
+
+**Erlaubte Programme:**
+
+| Programm | Zweck | Gestartet von | Nach Neustart beenden |
+|---|---|---|---|
+| `yt-dlp` | Analyse (`-J`) und Download | Server | ja, nach Identitätsprüfung |
+| `ffmpeg` | Zusammenführen der Spuren | yt-dlp (Kindprozess) | ja, nach Identitätsprüfung |
+| `ffprobe` | Validierung | Server | ja, nach Identitätsprüfung |
+| `FileDialog.exe` | nativer Dialog | Server | nein |
+| `explorer.exe` | Ordner anzeigen | Server | nein, nie beendet |
+
+Andere Programme beendet der Server nicht. Hilfsprogramme (PowerShell, `taskkill`) starten nur mit festen Argumentlisten.
+
+**Während der Sitzung:** Der Server beendet Prozesse über das Child-Objekt, das er beim Start hält. Solange dieses Objekt lebt, also bis zum Ereignis `exit`, ist die PID dem Server sicher zugeordnet. Eine zusätzliche Prüfung ist dann nicht nötig. Beendet wird der Prozessbaum mit `taskkill /T /F /PID <pid>`.
+
+Während eines Downloads ermittelt der Server die Kindprozesse von yt-dlp über `ParentProcessId` und trägt `ffmpeg` in die Prozessliste des Jobs ein.
+
+**Nach einem Neustart:** Der Server prüft jeden gespeicherten Prozess des Jobs. Alle drei Bedingungen müssen zutreffen:
+
+1. **Programm:** `ExecutablePath` entspricht dem aufgelösten Pfad des Programms aus der Konfiguration. Für `ffmpeg` und `ffprobe` gilt der jeweils eigene Pfad, nicht der von yt-dlp. Der Vergleich erfolgt ohne Groß-/Kleinschreibung nach `fs.realpath.native`.
+2. **Startzeit:** `CreationDate` liegt im Bereich von ±2 Sekunden um den Wert `startedAt`, der beim Start des Prozesses in `processes` gespeichert wurde. Eine wiederverwendete PID hat eine andere Startzeit.
+3. **Marker in der Kommandozeile:** `CommandLine` enthält den jobeigenen Marker.
+   - Analyse: die Job-URL.
+   - Download und `ffmpeg`: den Zielpfad des Jobs (`folder` und `filename`), so wie er in `-o` und in den Zwischendateien vorkommt.
+   - `ffprobe`: den Pfad der zu prüfenden Datei.
+
+   Da Dateinamen nicht doppelt vergeben werden (4.5), gehört ein Zielpfad zu genau einem Job.
+
+Die Abfrage erfolgt über `Get-CimInstance Win32_Process -Filter "ProcessId=<pid>"` mit den Feldern `ProcessId`, `ExecutablePath`, `CommandLine` und `CreationDate`. Die PID wird vor der Abfrage als Zahl geprüft und nie als Text in eine Kommandozeile übernommen.
+
+**Ausschlüsse:** Der Server beendet nie den eigenen Prozess, nie `explorer.exe` und nie `FileDialog.exe`. Dialogprozesse aus einer früheren Sitzung haben keine Marker in der Kommandozeile und bleiben deshalb bestehen. Ihr Ergebnis wird verworfen. Ob das Dialogprogramm ein eigenes Zeitlimit braucht, ist ein Testpunkt (Abschnitt 19).
+
+**Ergebnis:** Erfüllt ein Prozess nicht alle drei Bedingungen, bleibt er unberührt. Der Server schreibt die Notice `pid_skipped` mit Programmname und Grund, etwa `Startzeit abweichend` oder `Marker fehlt`. Ist der Prozess nicht mehr vorhanden, gilt das als erledigt und ist kein Fehler.
+
+**Intern am Job:** `processes` ist eine Liste aus `name`, `pid`, `startedAt`, `exe` und `cmdline`. Sie enthält nur Prozesse, die noch laufen könnten.
 
 ### 4.7 Löschen von Teildateien
 
@@ -234,7 +268,7 @@ Felder:
 }
 ```
 
-Intern, nicht ausgeliefert: `pid`, `pidStartedAt`, `processExe`, `processCommandLine`, `ownedFiles`.
+Intern, nicht ausgeliefert: `processes` (Prozesse dieses Jobs, siehe 4.6) und `ownedFiles` (siehe 4.7).
 
 Die Log-Zeilen stehen nicht im Job. Sie liegen in `data/logs/<id>.log` und kommen über die Log-Route (Abschnitt 10).
 
@@ -541,10 +575,11 @@ Diese Punkte sind bekannt und akzeptiert, sofern nichts anderes beschlossen wird
 - **DNS-Rebinding:** Die Adresse kann zwischen Prüfung und Download wechseln. Das Risiko wird für einen Einzelbenutzer auf dem eigenen Rechner akzeptiert.
 - **Segment-URLs:** Die Segmente in Medienplaylists prüft yt-dlp, nicht Node.
 - **Junctions:** Ob `lstat` Junctions als Symlink meldet, ist unter Windows zu testen. Bis dahin gilt die Prüfung als unvollständig.
-- **PID-Prüfung:** Die Abfrage über `Get-CimInstance` ist zu testen, insbesondere die Ermittlung von `processExe` bei Prozessen ohne Berechtigung.
+- **PID-Prüfung:** Die Abfrage über `Get-CimInstance` ist zu testen, insbesondere die Ermittlung von `ExecutablePath` und `CreationDate` bei Prozessen ohne Berechtigung.
 - **FileDialog:** Testen, ob das Fenster im Vordergrund erscheint, wenn der Server im Hintergrund läuft, und ob die Ausgabe bei umgeleitetem stdout vollständig ankommt.
 - **Umlaute:** Testen, ob die Ausgabe des FileDialog bei Umlauten im Pfad korrekt ankommt.
 - **Analyse mit Cookies:** Der Browser-Cookie-Export ist für geschützte Quellen vorgesehen. Die Zuverlässigkeit hängt vom Browser ab und wird nicht garantiert.
+- **Prozessidentität und Pfadprüfung:** Die Regeln in 4.4 und 4.6 sind Spezifikation. Ob sie unter Windows wirken, zeigen erst die Tests in Abschnitt 19.
 
 ## 18. Änderungsverlauf
 
@@ -571,3 +606,24 @@ Diese Punkte sind bekannt und akzeptiert, sofern nichts anderes beschlossen wird
 - Löschen von Teildateien nur bei ausdrücklicher Entscheidung, nur für eindeutig zugeordnete Dateien, nie für die fertige MP4, mit erneuter Prüfung vor dem Löschen (4.7).
 - Notice `files_skipped` ist als informativer Code hinzugekommen.
 - Die Frontend-Fixtures sind als Pflichtbestandteil in Abschnitt 16 festgehalten.
+
+**Korrekturen vor der Freigabe (bleiben in 1.1)**
+
+- Prozessregeln präzisiert (4.6): Tabelle der erlaubten Programme, Beendigung während der Sitzung über das Child-Objekt, Prüfung nach Neustart über Programmpfad, Startzeit (±2 s) und jobeigenen Marker. Ausschlüsse für `explorer.exe` und `FileDialog.exe`.
+- Migration der Konfiguration von `server/config.json` nach `server/config/config.json` festgelegt (3).
+- UNC-Pfade nur mit ausdrücklichem Eintrag in `allowedRoots` (4.4).
+- Testpflicht vor der Freigabe ergänzt (19).
+
+## 19. Testpflicht vor der Freigabe
+
+Der Vertrag beschreibt das Sollverhalten. Ob es unter Windows 11 gilt, zeigen Tests. Jeder Bereich gilt erst als freigegeben, wenn seine Testfälle bestanden sind. Die Testfälle sind Teil der Abnahme der Meilensteine. Die konkreten Testfälle legen wir in Meilenstein M1 an.
+
+- **URL-Prüfung (4.3):** Loopback, private und Link-Local-Adressen über IPv4 und IPv6, IPv4-abgebildete IPv6-Adressen, DNS-Namen mit privaten Zieladressen, Weiterleitungen auf interne Adressen, mehr als fünf Weiterleitungen, Ports 80, 443 und andere, Zugangsdaten in der URL, Steuerzeichen, übergroße URLs.
+- **Pfadprüfung (4.4):** Umlaute, Leerzeichen, Groß-/Kleinschreibung, `..`, 8.3-Kurzformen, Symlinks, Junctions, Laufwerksbuchstaben, UNC-Pfade, nicht vorhandene Unterordner, ein Ordner, der während der Prüfung ersetzt wird.
+- **Dateinamen (4.5):** reservierte Namen, Steuerzeichen, Länge, nur Leerzeichen, Kollision mit `.part`-Dateien und Zwischenständen, Namenswahl bei zwei Jobs mit gleichem Ziel.
+- **Prozesse (4.6):** Neustart mit noch laufendem yt-dlp und ffmpeg, PID mit anderer Startzeit, fremder Prozess mit gleicher PID nach Neustart, Abbruch während ffmpeg, Dialogprozess nach Neustart.
+- **Warteschlangen (7):** zwei Aufträge gleichzeitig für den Dialog, Pfad über das Web während des offenen Dialogs, Dialog-Timeout, Dialog-Absturz.
+- **Speicherung (8):** Absturz während des Schreibens, beschädigte `jobs.json`, gesperrte Datei (`EPERM`), fehlende alte Konfiguration bei Migration.
+- **Löschen (4.7):** Versuch, die fertige MP4 oder eine fremde Datei zu löschen. Löschen nach Verschieben der Datei durch den Benutzer.
+- **Validierung (9):** Datei mit eingebettetem Cover, Datei ohne Tonspur, Datei mit fehlerhafter Dauer, ffprobe, das nicht antwortet.
+
