@@ -1,0 +1,16 @@
+{
+  "name": "usc-server", 
+  "version": "2.0.0",
+  "description": "Universal Stream Catcher Server - Modular and Object-Oriented",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ws": "^8.18.3"
+  }
+}
