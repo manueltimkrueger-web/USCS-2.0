@@ -17,7 +17,7 @@
 
     // ---------- Konfiguration ----------
     const SERVER_URL = 'http://127.0.0.1:8081';
-    const SERVER_TOKEN = 'Rf0lJpRz2X838kSXNlCkUgusM8DO22tC';  // identisch mit security.apiToken in config.json (ab Meilenstein M1)
+    const SERVER_TOKEN = 'DEIN-TOKEN';  // identisch mit security.apiToken in config.json (ab Meilenstein M1)
     const CONTRACT = '1.1';
 
     const LAUNCHER_ID = 'hls-analyzer-launcher';
