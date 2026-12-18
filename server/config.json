@@ -1,11 +1,11 @@
 {
   "server": {
     "port": 8081,
-    "host": "localhost"
+    "host": "127.0.0.1"
   },
   "paths": {
     "data": "./data",
-    "public": "./public",
+    "public": "../public",
     "downloads": "./downloads"
   },
   "features": {
@@ -19,9 +19,22 @@
     ]
   },
   "security": {
-    "cors": true,
+    "cors": false,
     "allowedOrigins": [
-      "*"
-    ]
+      "http://127.0.0.1:8081",
+      "http://localhost:8081"
+    ],
+    "allowedRoots": [
+      "C:\\Users\\Manuel Krüger\\Videos"
+    ],
+    "allowPrivateNetworks": false,
+    "allowCustomPorts": false,
+    "apiToken": "DEIN-TOKEN"
+  },
+  "downloads": {
+    "defaultFolder": "C:\\Users\\Manuel Krüger\\Videos\\HLS",
+    "maxConcurrent": 2,
+    "ytDlpPath": "yt-dlp",
+    "formatSelector": "bv*+ba[language~='^(de|deu|ger)']/bv*+ba/b"
   }
 }
