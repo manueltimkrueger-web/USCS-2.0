@@ -4,6 +4,8 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
 
+const { mountBridge } = require('./bridge/bridge');
+
 const ConfigManager = require('./modules/ConfigManager');
 const CSVManager = require('./modules/CSVManager');
 const WebSocketManager = require('./modules/WebSocketManager');
@@ -31,6 +33,7 @@ class USCServer {
     
     this.app.use(bodyParser.json());
     this.app.use(express.static(this.config.publicPath));
+    mountBridge(this.app, this.config);
 
     // 👇 DIESE ZEILE EINFÜGEN (nach bodyParser, vor Error Handling):
     // this.app.use('/api/savepaths', SavePathsRouter);
