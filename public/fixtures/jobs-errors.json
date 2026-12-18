@@ -1,0 +1,72 @@
+[
+  {
+    "id": "e2000001", "state": "error", "dialog": "idle", "type": "unknown", "source": "userscript",
+    "url": "https://video.example/hls/err-analyse/master.m3u8?t=beispiel", "referer": null,
+    "pageTitle": "Fehler Analyse", "filename": null, "folder": null, "outputPath": null, "audioLanguage": null,
+    "options": { "askPath": true, "overwrite": false }, "analysis": null,
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 1, "error": { "code": "analysis_failed", "message": "Die Analyse hat die Zeitgrenze von 120 Sekunden überschritten." },
+    "createdAt": "2026-12-18T11:00:00.000Z", "startedAt": "2026-12-18T11:00:01.000Z", "finishedAt": "2026-12-18T11:02:01.000Z", "updatedAt": "2026-12-18T11:02:01.000Z"
+  },
+  {
+    "id": "e2000002", "state": "error", "dialog": "idle", "type": "unknown", "source": "web",
+    "url": "http://intern.example:8080/master.m3u8", "referer": null,
+    "pageTitle": "Fehler URL", "filename": null, "folder": null, "outputPath": null, "audioLanguage": null,
+    "options": { "askPath": true, "overwrite": false }, "analysis": null,
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 0, "error": { "code": "url_not_allowed", "message": "Der Host liegt in einem privaten Netz. Dieser Zugriff ist nicht erlaubt." },
+    "createdAt": "2026-12-18T11:05:00.000Z", "startedAt": null, "finishedAt": "2026-12-18T11:05:00.000Z", "updatedAt": "2026-12-18T11:05:00.000Z"
+  },
+  {
+    "id": "e2000003", "state": "error", "dialog": "idle", "type": "hls", "source": "userscript",
+    "url": "https://video.example/hls/err-download/master.m3u8?t=beispiel", "referer": "https://seite.example/video/x",
+    "pageTitle": "Fehler Download", "filename": "Fehler Download", "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS", "outputPath": null, "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": { "durationSec": 1800, "variants": [], "audioTracks": [], "analyzedAt": "2026-12-18T11:10:05.000Z" },
+    "progress": { "percent": 3.1, "phase": "video", "speed": null, "eta": null },
+    "attempts": 2, "error": { "code": "download_failed", "message": "HTTP Error 403: Forbidden" },
+    "createdAt": "2026-12-18T11:10:00.000Z", "startedAt": "2026-12-18T11:10:30.000Z", "finishedAt": "2026-12-18T11:11:00.000Z", "updatedAt": "2026-12-18T11:11:00.000Z"
+  },
+  {
+    "id": "e2000004", "state": "error", "dialog": "idle", "type": "hls", "source": "userscript",
+    "url": "https://video.example/hls/err-validierung/master.m3u8?t=beispiel", "referer": "https://seite.example/video/y",
+    "pageTitle": "Fehler Validierung", "filename": "Fehler Validierung", "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": "C:\\Users\\<Benutzer>\\Videos\\HLS\\Fehler Validierung.mp4", "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": { "durationSec": 1800, "variants": [], "audioTracks": [], "analyzedAt": "2026-12-18T11:20:05.000Z" },
+    "progress": { "percent": null, "phase": "validate", "speed": null, "eta": null },
+    "attempts": 1, "error": { "code": "validation_failed", "message": "Keine Tonspur gefunden. Die Datei bleibt erhalten." },
+    "createdAt": "2026-12-18T11:20:00.000Z", "startedAt": "2026-12-18T11:20:30.000Z", "finishedAt": "2026-12-18T11:30:00.000Z", "updatedAt": "2026-12-18T11:30:00.000Z"
+  },
+  {
+    "id": "e2000005", "state": "error", "dialog": "idle", "type": "hls", "source": "userscript",
+    "url": "https://video.example/hls/err-timeout/master.m3u8?t=beispiel", "referer": "https://seite.example/video/z",
+    "pageTitle": "Fehler Zeitlimit", "filename": "Fehler Zeitlimit", "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": "C:\\Users\\<Benutzer>\\Videos\\HLS\\Fehler Zeitlimit.mp4", "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": { "durationSec": 1800, "variants": [], "audioTracks": [], "analyzedAt": "2026-12-18T11:40:05.000Z" },
+    "progress": { "percent": null, "phase": "validate", "speed": null, "eta": null },
+    "attempts": 1, "error": { "code": "validation_timeout", "message": "Die Prüfung hat die Zeitgrenze von 30 Sekunden überschritten. Die Datei bleibt erhalten." },
+    "createdAt": "2026-12-18T11:40:00.000Z", "startedAt": "2026-12-18T11:40:30.000Z", "finishedAt": "2026-12-18T11:41:00.000Z", "updatedAt": "2026-12-18T11:41:00.000Z"
+  },
+  {
+    "id": "e2000006", "state": "error", "dialog": "idle", "type": "hls", "source": "userscript",
+    "url": "https://video.example/hls/err-neustart/master.m3u8?t=beispiel", "referer": null,
+    "pageTitle": "Fehler Neustart", "filename": "Fehler Neustart", "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS", "outputPath": null, "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": { "durationSec": 1800, "variants": [], "audioTracks": [], "analyzedAt": "2026-12-18T11:50:05.000Z" },
+    "progress": { "percent": 61.2, "phase": "video", "speed": null, "eta": null },
+    "attempts": 0, "error": { "code": "interrupted", "message": "Der Server wurde während des Downloads beendet. Teildateien sind vorhanden, Wiederholen setzt fort." },
+    "createdAt": "2026-12-18T11:50:00.000Z", "startedAt": "2026-12-18T11:50:30.000Z", "finishedAt": "2026-12-18T12:00:00.000Z", "updatedAt": "2026-12-18T12:00:00.000Z"
+  },
+  {
+    "id": "e2000007", "state": "error", "dialog": "idle", "type": "hls", "source": "userscript",
+    "url": "https://video.example/hls/err-tool/master.m3u8?t=beispiel", "referer": null,
+    "pageTitle": "Fehler Werkzeug", "filename": "Fehler Werkzeug", "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS", "outputPath": null, "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": null,
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 0, "error": { "code": "tool_missing", "message": "yt-dlp wurde nicht gefunden. Ist es im PATH?" },
+    "createdAt": "2026-12-18T12:10:00.000Z", "startedAt": "2026-12-18T12:10:00.000Z", "finishedAt": "2026-12-18T12:10:00.000Z", "updatedAt": "2026-12-18T12:10:00.000Z"
+  }
+]

@@ -1,0 +1,9 @@
+[
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": 0.0, "phase": "video", "speed": null, "eta": null } },
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": 45.3, "phase": "video", "speed": "2.4MiB/s", "eta": "00:58" } },
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": 100.0, "phase": "video", "speed": "2.4MiB/s", "eta": "00:00" } },
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": 0.0, "phase": "audio", "speed": "3.1MiB/s", "eta": "00:12" } },
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": 100.0, "phase": "audio", "speed": "3.1MiB/s", "eta": "00:00" } },
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": null, "phase": "merge", "speed": null, "eta": null } },
+  { "type": "job.progress", "data": { "id": "b1000005", "percent": null, "phase": "validate", "speed": null, "eta": null } }
+]

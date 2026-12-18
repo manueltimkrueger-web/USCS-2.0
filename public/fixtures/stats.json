@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "contract": "1.1",
+  "uptimeSec": 3725,
+  "jobs": {
+    "total": 9,
+    "byState": {
+      "analyzing": 1,
+      "awaiting_path": 2,
+      "queued": 1,
+      "downloading": 1,
+      "validating": 1,
+      "completed": 1,
+      "error": 1,
+      "cancelled": 1
+    }
+  },
+  "slots": { "downloading": 1, "max": 2 },
+  "dialog": { "state": "open", "queueLength": 1 }
+}

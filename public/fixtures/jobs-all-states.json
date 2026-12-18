@@ -1,0 +1,284 @@
+[
+  {
+    "id": "b1000001",
+    "state": "analyzing",
+    "dialog": "idle",
+    "type": "unknown",
+    "source": "userscript",
+    "url": "https://video.example/hls/serie-s03e05/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/serie-s03e05",
+    "pageTitle": "Serie S03E05",
+    "filename": null,
+    "folder": null,
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": true, "overwrite": false },
+    "analysis": null,
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T10:00:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "updatedAt": "2026-12-18T10:00:01.000Z"
+  },
+  {
+    "id": "b1000002",
+    "state": "awaiting_path",
+    "dialog": "queued",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/serie-s03e04/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/serie-s03e04",
+    "pageTitle": "Serie S03E04",
+    "filename": null,
+    "folder": null,
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": true, "overwrite": false },
+    "analysis": {
+      "durationSec": 2640,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" },
+        { "id": "1850", "resolution": "1920x1080", "height": 1080, "bandwidthKbps": 1850, "videoCodec": "avc1.640028", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true },
+        { "id": "audio0-English", "language": "en", "name": "English", "default": false }
+      ],
+      "analyzedAt": "2026-12-18T10:00:05.000Z"
+    },
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T10:01:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "updatedAt": "2026-12-18T10:01:20.000Z"
+  },
+  {
+    "id": "b1000003",
+    "state": "awaiting_path",
+    "dialog": "open",
+    "type": "hls",
+    "source": "web",
+    "url": "https://video.example/hls/film-beispiel/master.m3u8?t=beispiel",
+    "referer": null,
+    "pageTitle": "Film Beispiel",
+    "filename": null,
+    "folder": null,
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": true, "overwrite": false },
+    "analysis": {
+      "durationSec": 6120,
+      "variants": [
+        { "id": "2400", "resolution": "1920x1080", "height": 1080, "bandwidthKbps": 2400, "videoCodec": "avc1.640028", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true }
+      ],
+      "analyzedAt": "2026-12-18T10:02:10.000Z"
+    },
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T10:02:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "updatedAt": "2026-12-18T10:02:15.000Z"
+  },
+  {
+    "id": "b1000004",
+    "state": "queued",
+    "dialog": "idle",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/serie-s03e03/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/serie-s03e03",
+    "pageTitle": "Serie S03E03",
+    "filename": "Serie S03E03",
+    "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": {
+      "durationSec": 2580,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true }
+      ],
+      "analyzedAt": "2026-12-18T10:03:05.000Z"
+    },
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T10:03:00.000Z",
+    "startedAt": null,
+    "finishedAt": null,
+    "updatedAt": "2026-12-18T10:03:10.000Z"
+  },
+  {
+    "id": "b1000005",
+    "state": "downloading",
+    "dialog": "idle",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/serie-s03e02/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/serie-s03e02",
+    "pageTitle": "Serie S03E02",
+    "filename": "Serie S03E02",
+    "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": {
+      "durationSec": 2700,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true }
+      ],
+      "analyzedAt": "2026-12-18T09:50:05.000Z"
+    },
+    "progress": { "percent": 45.3, "phase": "video", "speed": "2.4MiB/s", "eta": "00:58" },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T09:50:00.000Z",
+    "startedAt": "2026-12-18T09:52:00.000Z",
+    "finishedAt": null,
+    "updatedAt": "2026-12-18T10:04:00.000Z"
+  },
+  {
+    "id": "b1000006",
+    "state": "validating",
+    "dialog": "idle",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/serie-s03e01/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/serie-s03e01",
+    "pageTitle": "Serie S03E01",
+    "filename": "Serie S03E01",
+    "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": "C:\\Users\\<Benutzer>\\Videos\\HLS\\Serie S03E01.mp4",
+    "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": {
+      "durationSec": 2640,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true }
+      ],
+      "analyzedAt": "2026-12-18T09:30:05.000Z"
+    },
+    "progress": { "percent": null, "phase": "validate", "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T09:30:00.000Z",
+    "startedAt": "2026-12-18T09:31:00.000Z",
+    "finishedAt": null,
+    "updatedAt": "2026-12-18T09:45:00.000Z"
+  },
+  {
+    "id": "b1000007",
+    "state": "completed",
+    "dialog": "idle",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/film-alpha/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/film-alpha",
+    "pageTitle": "Film Alpha",
+    "filename": "Film Alpha",
+    "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": "C:\\Users\\<Benutzer>\\Videos\\HLS\\Film Alpha.mp4",
+    "audioLanguage": "de",
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": {
+      "durationSec": 5400,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true },
+        { "id": "audio0-English", "language": "en", "name": "English", "default": false }
+      ],
+      "analyzedAt": "2026-12-17T20:00:05.000Z"
+    },
+    "progress": { "percent": 100, "phase": null, "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-17T20:00:00.000Z",
+    "startedAt": "2026-12-17T20:01:00.000Z",
+    "finishedAt": "2026-12-17T20:25:00.000Z",
+    "updatedAt": "2026-12-17T20:25:00.000Z"
+  },
+  {
+    "id": "b1000008",
+    "state": "error",
+    "dialog": "idle",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/film-gamma/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/film-gamma",
+    "pageTitle": "Film Gamma",
+    "filename": "Film Gamma",
+    "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": {
+      "durationSec": 4800,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true }
+      ],
+      "analyzedAt": "2026-12-18T08:00:05.000Z"
+    },
+    "progress": { "percent": null, "phase": null, "speed": null, "eta": null },
+    "attempts": 1,
+    "error": { "code": "download_failed", "message": "HTTP Error 403: Forbidden" },
+    "createdAt": "2026-12-18T08:00:00.000Z",
+    "startedAt": "2026-12-18T08:01:00.000Z",
+    "finishedAt": "2026-12-18T08:01:30.000Z",
+    "updatedAt": "2026-12-18T08:01:30.000Z"
+  },
+  {
+    "id": "b1000009",
+    "state": "cancelled",
+    "dialog": "idle",
+    "type": "hls",
+    "source": "userscript",
+    "url": "https://video.example/hls/film-delta/master.m3u8?t=beispiel",
+    "referer": "https://seite.example/video/film-delta",
+    "pageTitle": "Film Delta",
+    "filename": "Film Delta",
+    "folder": "C:\\Users\\<Benutzer>\\Videos\\HLS",
+    "outputPath": null,
+    "audioLanguage": null,
+    "options": { "askPath": false, "overwrite": false },
+    "analysis": {
+      "durationSec": 3900,
+      "variants": [
+        { "id": "979", "resolution": "1280x720", "height": 720, "bandwidthKbps": 979, "videoCodec": "avc1.64001f", "audioGroup": "audio0" }
+      ],
+      "audioTracks": [
+        { "id": "audio0-Deutsch", "language": "de", "name": "Deutsch", "default": true }
+      ],
+      "analyzedAt": "2026-12-18T07:00:05.000Z"
+    },
+    "progress": { "percent": 12.7, "phase": "audio", "speed": null, "eta": null },
+    "attempts": 0,
+    "error": null,
+    "createdAt": "2026-12-18T07:00:00.000Z",
+    "startedAt": "2026-12-18T07:01:00.000Z",
+    "finishedAt": "2026-12-18T07:03:00.000Z",
+    "updatedAt": "2026-12-18T07:03:00.000Z"
+  }
+]

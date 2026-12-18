@@ -1,0 +1,8 @@
+[
+  { "level": "info", "code": "dialog_timeout", "message": "Der Dialog wurde nach 300 Sekunden geschlossen. Der Auftrag wartet weiter auf einen Pfad.", "jobId": "b1000002" },
+  { "level": "error", "code": "dialog_failed", "message": "Der Dialog konnte nicht ausgewertet werden. Der Auftrag wartet weiter auf einen Pfad.", "jobId": "b1000002" },
+  { "level": "info", "code": "name_changed", "message": "Der Name war belegt. Gespeichert wird als „Serie S03E03 (2).mp4“.", "jobId": "b1000004" },
+  { "level": "info", "code": "pid_skipped", "message": "Ein Prozess wurde nicht beendet, weil seine Identität nicht eindeutig war (Startzeit abweichend).", "jobId": "b1000005" },
+  { "level": "info", "code": "server_restarted", "message": "Der Server wurde neu gestartet. 2 Aufträge wurden unterbrochen.", "jobId": null },
+  { "level": "info", "code": "files_skipped", "message": "2 Teildateien wurden nicht gelöscht, weil ihre Zuordnung nicht eindeutig war.", "jobId": "b1000009" }
+]

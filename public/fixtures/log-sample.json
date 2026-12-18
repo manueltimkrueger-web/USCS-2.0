@@ -1,0 +1,14 @@
+{
+  "id": "b1000005",
+  "total": 8,
+  "lines": [
+    "[info] Serie S03E02: Downloading 1 format(s): 979+audio0-Deutsch",
+    "[download] Destination: C:\\Users\\<Benutzer>\\Videos\\HLS\\Serie S03E02.f979.mp4",
+    "[download]  45.3% of ~ 1.20GiB at 2.40MiB/s ETA 00:58",
+    "[download] 100% of 1.20GiB in 00:08:12 at 2.41MiB/s",
+    "[download] Destination: C:\\Users\\<Benutzer>\\Videos\\HLS\\Serie S03E02.f-audio0-Deutsch.m4a",
+    "[download] 100% of 98.4MiB in 00:00:41 at 2.40MiB/s",
+    "[Merger] Merging formats into \"C:\\Users\\<Benutzer>\\Videos\\HLS\\Serie S03E02.mp4\"",
+    "Deleting original file C:\\Users\\<Benutzer>\\Videos\\HLS\\Serie S03E02.f979.mp4 (pass -k to keep)"
+  ]
+}
